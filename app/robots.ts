@@ -1,13 +1,14 @@
 import { MetadataRoute } from 'next'
+import { getSiteURL } from '@/lib/utils'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://friendverse.example'
+  const baseUrl = getSiteURL()
 
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/card/*'], // prevent indexing user cards if privacy is a concern, but it's public. Let's allow everything.
+      disallow: ['/auth/callback'],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   }

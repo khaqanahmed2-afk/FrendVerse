@@ -119,8 +119,26 @@ export default function FAQSection() {
       aria-labelledby="faq-heading"
       style={{ background: 'linear-gradient(180deg, #FEFCF8 0%, #FFF9F4 100%)' }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.map(faq => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          }),
+        }}
+      />
       {/* Decorations */}
       <div className="absolute inset-0 pointer-events-none">
+
         <div className="absolute top-10 right-10 animate-float opacity-35">
           <TinyHeart size={20} color="#D4A373" />
         </div>

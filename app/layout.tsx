@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display, Cormorant_Garamond, Caveat, Great_Vibes, Sacramento } from 'next/font/google'
 import './globals.css'
+import { getSiteURL } from '@/lib/utils'
+
+const siteUrl = getSiteURL()
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -49,18 +52,21 @@ export const metadata: Metadata = {
   authors: [{ name: 'FriendVerse' }],
   creator: 'FriendVerse',
   publisher: 'FriendVerse',
-  metadataBase: new URL('https://friendverse.in'),
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     type: 'website',
-    locale: 'en_IN',
-    url: 'https://friendverse.in',
+    locale: 'en_US',
+    url: siteUrl,
     siteName: 'FriendVerse',
     title: 'FriendVerse — Create Beautiful Digital Friendship Cards',
     description:
       'Surprise your best friend with a personalized, animated digital card in just 60 seconds. Music, confetti, scratch card, QR sharing & more. 100% Free.',
     images: [
       {
-        url: '/og-image.png',
+        url: `${siteUrl}/images/golden-memories-hero.png`,
         width: 1200,
         height: 630,
         alt: 'FriendVerse - Digital Friendship Cards',
@@ -72,7 +78,7 @@ export const metadata: Metadata = {
     title: 'FriendVerse — Create Beautiful Digital Friendship Cards',
     description:
       'Create animated friendship cards with music, confetti & more. Free, no signup needed. Share via WhatsApp or QR code!',
-    images: ['/og-image.png'],
+    images: [`${siteUrl}/images/golden-memories-hero.png`],
   },
   robots: {
     index: true,
@@ -117,14 +123,14 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'WebApplication',
               name: 'FriendVerse',
-              url: 'https://friendverse.in',
+              url: siteUrl,
               description:
                 'Create beautiful animated digital friendship cards in 60 seconds. Free, no signup required.',
               applicationCategory: 'SocialNetworkingApplication',
               offers: {
                 '@type': 'Offer',
                 price: '0',
-                priceCurrency: 'INR',
+                priceCurrency: 'USD',
               },
               aggregateRating: {
                 '@type': 'AggregateRating',

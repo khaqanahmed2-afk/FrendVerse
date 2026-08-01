@@ -7,6 +7,7 @@ import { Mail, Loader2, ArrowRight } from 'lucide-react'
 import { TinyHeart, TinyFlower, SparkleSmall } from '@/components/ui/Botanicals'
 import { Logo } from '@/components/ui/Logo'
 import { createClient } from '@/lib/supabase/client'
+import { getSiteURL } from '@/lib/utils'
 
 // Google Icon SVG
 function GoogleIcon() {
@@ -38,13 +39,21 @@ function AuthContent() {
     }
   }, [searchParams])
 
+  const getRedirectOrigin = () => {
+    if (typeof window !== 'undefined' && window.location.origin) {
+      return window.location.origin
+    }
+    return getSiteURL()
+  }
+
   const handleGoogleLogin = async () => {
     setLoading(true)
     const supabase = createClient()
+    const origin = getRedirectOrigin()
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextParam)}`,
+        redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(nextParam)}`,
         queryParams: {
           access_type: 'offline',
           prompt: 'consent',
@@ -64,10 +73,11 @@ function AuthContent() {
     setLoading(true)
     
     const supabase = createClient()
+    const origin = getRedirectOrigin()
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextParam)}`,
+        emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(nextParam)}`,
       },
     })
 

@@ -23,3 +23,17 @@ export function clamp(value: number, min: number, max: number): number {
 export function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3)
 }
+
+export function getSiteURL(): string {
+  let url =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : '') ||
+    'https://frend-verse.vercel.app'
+
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    url = `https://${url}`
+  }
+
+  return url.replace(/\/$/, '')
+}
+

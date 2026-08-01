@@ -139,7 +139,7 @@ function CardBackIllustration() {
       <text x="100" y="224" textAnchor="middle" fontFamily="sans-serif" fontSize="8" fill="#6E6E6E">Scan to open card</text>
 
       {/* Decorative botanicals */}
-      <text x="100" y="252" textAnchor="middle" fontFamily="serif" fontSize="8" fill="#D4A373">Made with love at friendverse.in</text>
+      <text x="100" y="252" textAnchor="middle" fontFamily="serif" fontSize="8" fill="#D4A373">Made with love at FriendVerse</text>
     </svg>
   )
 }

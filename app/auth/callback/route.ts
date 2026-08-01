@@ -1,17 +1,24 @@
 import { NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { getSiteURL } from '@/lib/utils'
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url)
   const code = requestUrl.searchParams.get('code')
   const nextParam = requestUrl.searchParams.get('next') ?? '/templates'
   
+  // Safe origin resolution preventing unintended localhost redirects in production
+  const siteUrl = getSiteURL()
+  const origin = requestUrl.origin.includes('localhost') && process.env.NODE_ENV === 'production' 
+    ? siteUrl 
+    : (requestUrl.origin || siteUrl)
+
   if (code) {
     const cookieStore = await cookies()
     const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL || 'http://localhost:54321',
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'public-anon-key',
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       {
         cookies: {
           getAll() {
@@ -23,9 +30,7 @@ export async function GET(request: Request) {
                 cookieStore.set(name, value, options)
               )
             } catch {
-              // The `setAll` method was called from a Server Component.
-              // This can be ignored if you have middleware refreshing
-              // user sessions.
+              // Ignore when called from Server Component
             }
           },
         },
@@ -34,10 +39,11 @@ export async function GET(request: Request) {
     
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (error) {
-      return NextResponse.redirect(`${requestUrl.origin}/auth?error=${encodeURIComponent(error.message)}`)
+      console.error('Exchange code error:', error.message)
+      return NextResponse.redirect(`${origin}/auth?error=${encodeURIComponent(error.message)}`)
     }
   }
 
-  // URL to redirect to after sign in process completes
-  return NextResponse.redirect(`${requestUrl.origin}${nextParam}`)
+  const targetPath = nextParam.startsWith('/') ? nextParam : `/${nextParam}`
+  return NextResponse.redirect(`${origin}${targetPath}`)
 }
